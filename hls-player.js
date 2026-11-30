@@ -29,7 +29,14 @@
       if (i === number) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     });
-    dayButtons[number]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // Keep the active day visible inside the playlist without scrolling the
+    // whole page away from someone browsing the detections section below.
+    if (dayButtons[number]) {
+      const item = dayButtons[number].getBoundingClientRect();
+      const list = playlist.getBoundingClientRect();
+      if (item.top < list.top) playlist.scrollBy({ top: item.top - list.top, behavior: 'smooth' });
+      else if (item.bottom > list.bottom) playlist.scrollBy({ top: item.bottom - list.bottom, behavior: 'smooth' });
+    }
     if (seek) video.currentTime = start;
     status(`Day ${number + 1} of ${days.length} · ${day.count} frames · next day plays automatically`);
   }
