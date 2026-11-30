@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "dcdd9c08730f80716d14f8de9e70b16ac9f7877dacce12af4a9f78a5313a19bc",
+  "revision": "1e5ee44ee6978c061b2a50b01cbcc383e2f044189c17b025280dd39280d581ed",
   "model": {
     "name": "YOLO26x",
     "confidence_threshold": 0.25,
@@ -9,12 +9,12 @@
   "progress": {
     "status": "running",
     "total_images": 56634,
-    "labeled_images": 36243,
-    "published_labeled_images": 36243,
+    "labeled_images": 40595,
+    "published_labeled_images": 40595,
     "unpublished_labeled_images": 0,
-    "frames_with_detections": 17710,
+    "frames_with_detections": 19029,
     "invalid_checkpoints": 0
   },
   "public_archive_commit": "715b66ca7aec1c34de905ae78e5e4399cd7f9b93",
-  "generated_at": "2026-11-30T09:14:08.344112+00:00"
+  "generated_at": "2026-11-30T09:24:12.248302+00:00"
 }
