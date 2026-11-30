@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Explore a year of coastal observations, one frame at a time.">
   <title>Tower Timelapse — FIU Seagrass</title>
+  <link rel="stylesheet" href="./detections.css">
   <style>
 :root { color-scheme: dark; --ink:#eee; --muted:#999; --line:#292929; }
 * { box-sizing:border-box; }
@@ -141,10 +142,67 @@ footer a:hover { color:#fff; }
       <nav id="dayPlaylist" aria-label="Choose a day"></nav>
     </aside>
     </div>
+
+    <section class="detections" id="detections" aria-labelledby="detectionsHeading">
+      <div class="detections-heading">
+        <div><h2 id="detectionsHeading">Detections</h2><p>Explore what the camera saw. Boxes and confidence labels are drawn in your browser.</p></div>
+        <button class="play" id="detectionRefresh" type="button">Refresh results</button>
+      </div>
+      <div class="detection-progress" id="detectionProgress" role="status" aria-live="polite">Loading analyzed frames…</div>
+      <p class="detection-notice">YOLO model predictions, not verified sightings. Counts repeat objects across frames; they are not counts of unique animals. Low-confidence labels may be wrong.</p>
+
+      <fieldset class="detection-controls" id="detectionControls" disabled>
+        <legend class="sr-only">Filter detections</legend>
+        <label class="detection-field">Object
+          <select id="detectionCategory"><option value="">All detections</option></select>
+        </label>
+        <label class="detection-field detection-confidence">Minimum confidence <output id="detectionConfidenceValue" for="detectionConfidence">50%</output>
+          <input id="detectionConfidence" type="range" min="25" max="100" step="5" value="50">
+        </label>
+        <label class="detection-field">From <input id="detectionFrom" type="date"></label>
+        <label class="detection-field">To <input id="detectionTo" type="date"></label>
+        <label class="detection-field">Histogram
+          <select id="detectionMetric"><option value="frames">Frames with object</option><option value="objects">Object detections</option></select>
+        </label>
+        <button class="play" id="detectionReset" type="button">Reset filters</button>
+      </fieldset>
+
+      <div class="detection-histogram-heading"><h3>Detections by category</h3><span id="detectionHistogramCaption">Click a category to explore its frames.</span></div>
+      <div class="detection-histogram" id="detectionHistogram" aria-label="Detection category histogram"></div>
+      <p class="detection-empty" id="detectionEmpty" hidden>No detections match these filters. Try a lower confidence or a wider date range.</p>
+
+      <div class="detection-layout" id="detectionBrowser" hidden>
+        <div class="detection-preview">
+          <div class="detection-frame-heading"><span id="detectionFrameTime"></span><a id="detectionOriginal" target="_blank" rel="noreferrer">Original frame ↗</a></div>
+          <div class="detection-image-shell" id="detectionImageShell" aria-busy="false">
+            <img id="detectionImage" alt="Selected Tower camera frame" decoding="async" hidden>
+            <svg id="detectionOverlay" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detection boxes" hidden></svg>
+            <p id="detectionImageStatus" class="detection-image-status" role="status">Choose a frame.</p>
+          </div>
+          <div class="detection-image-controls">
+            <div class="detection-navigation"><button class="play" id="detectionPrevious" type="button">← Previous</button><span id="detectionPosition"></span><button class="play" id="detectionNext" type="button">Next →</button></div>
+            <label><input id="detectionShowBoxes" type="checkbox" checked> Show boxes</label>
+            <label><input id="detectionShowAll" type="checkbox"> Show all categories in this frame</label>
+          </div>
+          <div class="detection-predictions" id="detectionPredictions" aria-label="Predictions for selected frame"></div>
+          <p class="detection-file" id="detectionFilename"></p>
+        </div>
+
+        <aside class="detection-results" aria-label="Matching frames">
+          <h3>Matching frames <span id="detectionMatchCount"></span></h3>
+          <p>Newest first · select a frame to inspect</p>
+          <div id="detectionFrameList" class="detection-frame-list"></div>
+          <div class="detection-pagination"><button class="play" id="detectionPagePrevious" type="button" aria-label="Previous page of frames">←</button><span id="detectionPagePosition"></span><button class="play" id="detectionPageNext" type="button" aria-label="Next page of frames">→</button></div>
+        </aside>
+      </div>
+      <p class="detection-data-note" id="detectionDataNote"></p>
+    </section>
     <footer><a href="frames.html">Original image viewer</a> · Daily clips play sequentially with automatic buffering. Source: <a href="https://github.com/fiu-seagrass/tower_data" target="_blank" rel="noreferrer">public Tower archive</a>.</footer>
   </main>
 
   <script src="./vendor/hls.min.js"></script>
   <script src="./hls-player.js"></script>
+  <script src="./detections-data.js"></script>
+  <script src="./detections.js"></script>
 </body>
 </html>
