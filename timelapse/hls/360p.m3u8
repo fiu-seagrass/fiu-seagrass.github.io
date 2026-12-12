@@ -1678,4 +1678,11 @@
 2026-12-10-fc6f53b2980a/low/segment_0001.ts
 #EXTINF:3.000000,
 2026-12-10-fc6f53b2980a/low/segment_0002.ts
+#EXT-X-DISCONTINUITY
+#EXTINF:4.000000,
+2026-12-11-5f753ffad1df/low/segment_0000.ts
+#EXTINF:4.000000,
+2026-12-11-5f753ffad1df/low/segment_0001.ts
+#EXTINF:2.866667,
+2026-12-11-5f753ffad1df/low/segment_0002.ts
 #EXT-X-ENDLIST
